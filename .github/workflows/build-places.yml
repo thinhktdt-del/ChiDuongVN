@@ -1,0 +1,29 @@
+name: build-places
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  places:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tai OSM Viet Nam
+        run: |
+          mkdir -p work out
+          curl -fL -o work/vietnam-latest.osm.pbf https://download.geofabrik.de/asia/vietnam-latest.osm.pbf
+          ls -lh work
+      - name: Tao co so du lieu tim kiem
+        run: |
+          pip install osmium
+          python tools/build_places.py work/vietnam-latest.osm.pbf out/places.db
+          ls -lh out
+      - name: Dua len release
+        run: |
+          gh release view data --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create data --repo "$GITHUB_REPOSITORY" --title "Du lieu ban do" --notes "Du lieu offline"
+          gh release upload data out/places.db --clobber --repo "$GITHUB_REPOSITORY"
