@@ -12,7 +12,7 @@ val dataBaseUrl: String = (project.findProperty("dataBaseUrl") as String?)
 
 android {
     namespace = "vn.chiduong.navi"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "vn.chiduong.navi"
