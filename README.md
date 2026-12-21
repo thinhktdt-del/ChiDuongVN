@@ -21,7 +21,11 @@ Muốn tự build trên máy: mở thư mục bằng Android Studio, chạy `bas
 
 ## Cách dùng
 
-Nhấn giữ trên bản đồ để chọn điểm đến → chọn loại xe → **Bắt đầu dẫn đường**.
+Gõ tên ở ô **Tìm điểm đến** (không dấu cũng được, gõ dở vẫn ra, kết quả gần bạn xếp trước) hoặc nhấn giữ trên bản đồ
+→ chọn loại xe → **Bắt đầu dẫn đường**.
+
+Dữ liệu tìm kiếm (`places.db`) tạo bằng workflow **build-places** (20–60 phút); lần đầu tìm mà chưa có dữ liệu,
+bấm dòng "Chưa có dữ liệu tìm kiếm" để tải. Chưa hỗ trợ tìm theo số nhà.
 Cảnh báo (camera, đèn tín hiệu, biển tốc độ…) chạy cả khi chưa dẫn đường.
 
 ## Nguồn dữ liệu

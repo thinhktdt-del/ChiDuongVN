@@ -1,0 +1,3 @@
+-keep class com.valhalla.** { *; }
+-keep class com.squareup.moshi.** { *; }
+-keep class kotlin.Metadata { *; }
