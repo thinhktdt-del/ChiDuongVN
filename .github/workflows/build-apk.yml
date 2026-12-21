@@ -13,14 +13,13 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Chap nhan giay phep SDK
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.13"
-      - name: Tai glyph
+      - name: Tải glyph cho nhãn bản đồ
         run: bash tools/fetch_glyphs.sh
-      - name: Build APK
+      - name: Build APK (debug, đã ký bằng khoá debug, cài được ngay)
         run: gradle :app:assembleDebug --no-daemon --stacktrace -PdataBaseUrl="https://github.com/${{ github.repository }}/releases/download/data/"
       - uses: actions/upload-artifact@v4
         with:
