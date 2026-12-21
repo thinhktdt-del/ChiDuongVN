@@ -21,7 +21,7 @@ jobs:
       - name: Tai glyph
         run: bash tools/fetch_glyphs.sh
       - name: Build APK
-        run: gradle :app:assembleDebug --no-daemon --stacktrace -PdataBaseUrl="https://github.com/${{ github.repository }}/releases/download/data/"
+        run: gradle :app:assembleDebug --no-daemon -PdataBaseUrl="https://github.com/${{ github.repository }}/releases/download/data/"
       - uses: actions/upload-artifact@v4
         with:
           name: ChiDuongVN-debug-apk
